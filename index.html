@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sew Jun Kit</title>
+  <title>Sew Jun Kit // Operator Dossier</title>
   <style>
     :root {
-      --bg: #0a0d12;
-      --surface: #11161f;
-      --border: #1e2633;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --accent-soft: rgba(88, 166, 255, 0.12);
+      --bg: #0b0d10;
+      --surface: #12151b;
+      --surface-2: #171b23;
+      --border: #262c36;
+      --grid: rgba(255, 255, 255, 0.03);
+      --text: #eef1f5;
+      --muted: #939ba8;
+      --dim: #5e6673;
+      --ak-yellow: #ffd100;
+      --ak-cyan: #22d3ee;
+      --ak-yellow-soft: rgba(255, 209, 0, 0.12);
+      --ak-cyan-soft: rgba(34, 211, 238, 0.12);
     }
 
     * {
@@ -24,160 +29,318 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: clamp(1.5rem, 5vw, 4rem) 1.25rem;
+      padding: clamp(1.25rem, 4vw, 3.5rem) 1rem;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     main {
       width: 100%;
-      max-width: 620px;
+      max-width: 720px;
     }
 
-    header {
-      margin-bottom: 2.5rem;
+    /* Top PRTS system bar */
+    .sys-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      padding: 0.55rem 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ak-yellow);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
     }
 
-    .tag {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(88, 166, 255, 0.25);
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--ak-cyan);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--ak-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--ak-cyan);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot { animation: none; }
+    }
+
+    /* Operator dossier header */
+    .dossier {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: clamp(1.4rem, 4vw, 2.2rem);
+      margin-bottom: 1.75rem;
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+    }
+
+    .dossier::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 68px;
+      height: 3px;
+      background: var(--ak-yellow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .badge.accent {
+      color: var(--ak-yellow);
+      background: var(--ak-yellow-soft);
+      border-color: rgba(255, 209, 0, 0.35);
     }
 
     h1 {
-      font-size: clamp(1.85rem, 5vw, 2.4rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.75rem;
+      font-size: clamp(1.9rem, 5.5vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
     }
 
     .intro {
       color: var(--muted);
-      font-size: 1.02rem;
+      font-size: 0.98rem;
+      max-width: 60ch;
     }
 
+    /* Section headers */
     section {
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.75rem;
     }
 
-    h2 {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
       margin-bottom: 0.9rem;
     }
 
-    .learning-list {
+    .section-head h2 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ak-yellow);
+      white-space: nowrap;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--border), transparent);
+    }
+
+    /* 3 Learning modules */
+    .modules {
       list-style: none;
       display: grid;
       gap: 0.75rem;
     }
 
-    .learning-list li {
+    .module-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.85rem 1.1rem;
+      align-items: start;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
       padding: 1rem 1.15rem;
+      transition: border-color 0.18s ease, transform 0.18s ease;
     }
 
-    .learning-list strong {
-      display: block;
+    .module-card:hover {
+      border-color: rgba(255, 209, 0, 0.55);
+      transform: translateX(3px);
+    }
+
+    .mod-id {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ak-cyan);
+      background: var(--ak-cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 0.2rem 0.5rem;
+      margin-top: 0.12rem;
+    }
+
+    .module-card h3 {
       font-size: 0.98rem;
       font-weight: 600;
       color: var(--text);
       margin-bottom: 0.2rem;
     }
 
-    .learning-list span {
-      font-size: 0.92rem;
+    .module-card p {
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
+    /* Links */
     .links {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
     }
 
-    a.link-btn {
+    a.tac-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
+      gap: 0.6rem;
+      padding: 0.7rem 1.25rem;
+      background: var(--ak-yellow);
+      color: #0b0d10;
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
-    a.link-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    a.tac-btn:hover {
+      background: #ffe04d;
+      transform: translateY(-1px);
     }
 
     footer {
-      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 1.1rem;
       border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    @media (max-width: 480px) {
+      .module-card {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .mod-id {
+        width: fit-content;
+      }
     }
   </style>
 </head>
 <body>
   <main>
-    <header>
-      <span class="tag">UTAR · TCP/IP Networking</span>
+    <div class="sys-bar mono">
+      <span>PRTS // OPERATOR DOSSIER</span>
+      <span class="status-pill"><span class="status-dot"></span>LINK ONLINE · @POLOSEW1</span>
+    </div>
+
+    <header class="dossier">
+      <div class="meta-row mono">
+        <span class="badge accent">AFFILIATION // UTAR</span>
+        <span class="badge">SPECIALTY // TCP/IP NETWORKING</span>
+      </div>
       <h1>Sew Jun Kit</h1>
       <p class="intro">
-        I'm a UTAR student interested in TCP/IP networking — exploring how packets travel across networks, how protocols stay reliable, and how infrastructure connects under the hood.
+        UTAR student focused on TCP/IP networking — studying how packets are routed, how transport protocols maintain reliable connections, and how networks operate beneath the surface.
       </p>
     </header>
 
     <section aria-labelledby="learning-heading">
-      <h2 id="learning-heading">Currently Learning</h2>
-      <ul class="learning-list">
-        <li>
-          <strong>TCP/IP Protocol Stack</strong>
-          <span>Understanding how IP addressing, TCP handshakes, congestion control, and UDP work together across layers.</span>
+      <div class="section-head">
+        <h2 id="learning-heading" class="mono">Training Modules // Currently Learning</h2>
+        <div class="section-line"></div>
+      </div>
+      <ul class="modules">
+        <li class="module-card">
+          <span class="mod-id mono">MOD-01</span>
+          <div>
+            <h3>TCP/IP Protocol Stack</h3>
+            <p>Tracing how IP addressing, TCP three-way handshakes, flow control, and UDP operate across network layers.</p>
+          </div>
         </li>
-        <li>
-          <strong>Subnetting &amp; Routing</strong>
-          <span>Practicing CIDR subnet design, ARP, NAT, and how packets find paths across routers and gateways.</span>
+        <li class="module-card">
+          <span class="mod-id mono">MOD-02</span>
+          <div>
+            <h3>Subnetting &amp; Routing</h3>
+            <p>Working through CIDR subnetting, ARP, NAT, and how routers determine paths across interconnected networks.</p>
+          </div>
         </li>
-        <li>
-          <strong>Packet Analysis &amp; Diagnostics</strong>
-          <span>Inspecting live network traffic and debugging connections using tools like Wireshark, ping, and traceroute.</span>
+        <li class="module-card">
+          <span class="mod-id mono">MOD-03</span>
+          <div>
+            <h3>Packet Analysis &amp; Diagnostics</h3>
+            <p>Capturing traffic and troubleshooting connections with tools like Wireshark, ping, and traceroute.</p>
+          </div>
         </li>
       </ul>
     </section>
 
     <section aria-labelledby="links-heading">
-      <h2 id="links-heading">Links</h2>
+      <div class="section-head">
+        <h2 id="links-heading" class="mono">Terminal Access // Links</h2>
+        <div class="section-line"></div>
+      </div>
       <div class="links">
-        <a class="link-btn" href="https://github.com/Polosew1" target="_blank" rel="noopener noreferrer">
-          GitHub (@Polosew1)
+        <a class="tac-btn mono" href="https://github.com/Polosew1" target="_blank" rel="noopener noreferrer">
+          GitHub // @Polosew1 &rarr;
         </a>
       </div>
     </section>
 
-    <footer>
-      Sew Jun Kit · Built with plain HTML &amp; CSS
+    <footer class="mono">
+      <span>SEW JUN KIT // UTAR</span>
+      <span>HTML + INLINE CSS</span>
     </footer>
   </main>
 </body>
