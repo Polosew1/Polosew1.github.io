@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sew Jun Kit // Operator Dossier</title>
+  <title>Sew Jun Kit // PRTS Operator Dossier</title>
   <style>
     :root {
-      --bg: #0b0d10;
-      --surface: #12151b;
-      --surface-2: #171b23;
-      --border: #262c36;
+      --bg: #090b0e;
+      --surface: #11141a;
+      --surface-2: #161a22;
+      --border: #252b36;
       --grid: rgba(255, 255, 255, 0.03);
       --text: #eef1f5;
       --muted: #939ba8;
-      --dim: #5e6673;
+      --dim: #5c6472;
       --ak-yellow: #ffd100;
       --ak-cyan: #22d3ee;
       --ak-yellow-soft: rgba(255, 209, 0, 0.12);
@@ -38,7 +38,24 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: clamp(1.25rem, 4vw, 3.5rem) 1rem;
+      padding: clamp(1rem, 4vw, 3rem) 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle tactical scanlines */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.14) 3px
+      );
+      z-index: 10;
     }
 
     .mono {
@@ -47,7 +64,9 @@
 
     main {
       width: 100%;
-      max-width: 720px;
+      max-width: 780px;
+      position: relative;
+      z-index: 1;
     }
 
     /* Top PRTS system bar */
@@ -61,11 +80,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--ak-yellow);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     .status-pill {
@@ -89,18 +108,24 @@
       50% { opacity: 0.35; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .status-dot { animation: none; }
+    /* Hero: Operator Dossier + Tactical Radar Visual */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      align-items: stretch;
     }
 
-    /* Operator dossier header */
     .dossier {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: clamp(1.4rem, 4vw, 2.2rem);
-      margin-bottom: 1.75rem;
+      padding: clamp(1.35rem, 3.5vw, 2rem);
       clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .dossier::before {
@@ -113,16 +138,32 @@
       background: var(--ak-yellow);
     }
 
+    .hazard-strip {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 84px;
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--ak-yellow),
+        var(--ak-yellow) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      opacity: 0.75;
+    }
+
     .meta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .badge {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 0.22rem 0.55rem;
@@ -138,34 +179,93 @@
     }
 
     h1 {
-      font-size: clamp(1.9rem, 5.5vw, 2.65rem);
+      font-size: clamp(1.85rem, 5vw, 2.5rem);
       font-weight: 800;
       letter-spacing: 0.01em;
       text-transform: uppercase;
-      line-height: 1.15;
-      margin-bottom: 0.85rem;
+      line-height: 1.12;
+      margin-bottom: 0.75rem;
     }
 
     .intro {
       color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 60ch;
+      font-size: 0.96rem;
+    }
+
+    /* PRTS Visual HUD panel */
+    .hud-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .hud-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .hud-label span:last-child {
+      color: var(--ak-cyan);
+    }
+
+    .radar-svg {
+      width: 100%;
+      max-width: 170px;
+      height: auto;
+      margin: 0.35rem auto;
+      display: block;
+    }
+
+    .spin-slow {
+      transform-origin: 100px 100px;
+      animation: spin 26s linear infinite;
+    }
+
+    .spin-rev {
+      transform-origin: 100px 100px;
+      animation: spin-rev 18s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-rev {
+      to { transform: rotate(-360deg); }
+    }
+
+    .hud-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      border-top: 1px solid var(--border);
+      padding-top: 0.45rem;
     }
 
     /* Section headers */
     section {
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.55rem;
     }
 
     .section-head {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .section-head h2 {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -177,6 +277,122 @@
       flex: 1;
       height: 1px;
       background: linear-gradient(to right, var(--border), transparent);
+    }
+
+    /* PRTS Audio Deck */
+    .audio-deck {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ak-cyan);
+      padding: 1rem 1.15rem;
+    }
+
+    .audio-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .track-info {
+      min-width: 180px;
+    }
+
+    .track-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .track-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ctrl-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--ak-cyan-soft);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: var(--ak-cyan);
+    }
+
+    .ctrl-btn.playing {
+      background: var(--ak-yellow);
+      border-color: var(--ak-yellow);
+      color: #090b0e;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--ak-yellow);
+    }
+
+    .vol-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding-left: 0.25rem;
+    }
+
+    input[type="range"] {
+      width: 72px;
+      accent-color: var(--ak-yellow);
+      cursor: pointer;
+    }
+
+    .viz-canvas {
+      width: 100%;
+      height: 54px;
+      display: block;
+      background: #0c0f14;
+      border: 1px solid var(--border);
+      margin-bottom: 0.65rem;
+    }
+
+    .audio-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .audio-foot a {
+      color: var(--ak-cyan);
+      text-decoration: none;
+    }
+
+    .audio-foot a:hover {
+      text-decoration: underline;
+    }
+
+    #fileInput {
+      display: none;
     }
 
     /* 3 Learning modules */
@@ -203,7 +419,7 @@
     }
 
     .mod-id {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--ak-cyan);
@@ -238,10 +454,10 @@
       gap: 0.6rem;
       padding: 0.7rem 1.25rem;
       background: var(--ak-yellow);
-      color: #0b0d10;
+      color: #090b0e;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
@@ -260,13 +476,66 @@
       gap: 0.5rem;
       padding-top: 1.1rem;
       border-top: 1px solid var(--border);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--dim);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot,
+      .spin-slow,
+      .spin-rev {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 660px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hud-panel {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .radar-svg {
+        max-width: 110px;
+        margin: 0;
+      }
+
+      .hud-label,
+      .hud-foot {
+        flex-direction: column;
+        border-top: none;
+        padding-top: 0;
+        gap: 0.25rem;
+      }
+    }
+
     @media (max-width: 480px) {
+      .hud-panel {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .radar-svg {
+        max-width: 145px;
+        margin: 0.25rem auto;
+      }
+
+      .hud-label,
+      .hud-foot {
+        flex-direction: row;
+      }
+
+      .hud-foot {
+        border-top: 1px solid var(--border);
+        padding-top: 0.45rem;
+      }
+
       .module-card {
         grid-template-columns: 1fr;
         gap: 0.5rem;
@@ -285,16 +554,99 @@
       <span class="status-pill"><span class="status-dot"></span>LINK ONLINE · @POLOSEW1</span>
     </div>
 
-    <header class="dossier">
-      <div class="meta-row mono">
-        <span class="badge accent">AFFILIATION // UTAR</span>
-        <span class="badge">SPECIALTY // TCP/IP NETWORKING</span>
+    <div class="hero-grid">
+      <header class="dossier">
+        <div class="meta-row mono">
+          <span class="badge accent">AFFILIATION // UTAR</span>
+          <span class="badge">SPECIALTY // TCP/IP NETWORKING</span>
+        </div>
+        <h1>Sew Jun Kit</h1>
+        <p class="intro">
+          UTAR student focused on TCP/IP networking — studying how packets are routed, how transport protocols maintain reliable connections, and how networks operate beneath the surface.
+        </p>
+        <div class="hazard-strip" aria-hidden="true"></div>
+      </header>
+
+      <!-- PRTS Tactical Radar + Packet Topology Visual -->
+      <aside class="hud-panel mono" aria-label="PRTS Network Topology Visual">
+        <div class="hud-label">
+          <span>PRTS.NET</span>
+          <span>TCP/IP</span>
+        </div>
+
+        <svg class="radar-svg" viewBox="0 0 200 200" role="img" aria-label="Tactical radar and TCP/IP node topology">
+          <!-- Outer segmented ring -->
+          <g class="spin-slow">
+            <circle cx="100" cy="100" r="86" fill="none" stroke="#252b36" stroke-width="1.5" stroke-dasharray="18 8 4 8" />
+            <circle cx="100" cy="100" r="74" fill="none" stroke="rgba(255,209,0,0.35)" stroke-width="1" stroke-dasharray="40 24" />
+          </g>
+
+          <!-- Counter-rotating inner telemetry ring -->
+          <g class="spin-rev">
+            <circle cx="100" cy="100" r="54" fill="none" stroke="rgba(34,211,238,0.3)" stroke-width="1" stroke-dasharray="10 12" />
+          </g>
+
+          <!-- Crosshair ticks -->
+          <line x1="100" y1="6" x2="100" y2="20" stroke="#ffd100" stroke-width="1.5" />
+          <line x1="100" y1="180" x2="100" y2="194" stroke="#ffd100" stroke-width="1.5" />
+          <line x1="6" y1="100" x2="20" y2="100" stroke="#ffd100" stroke-width="1.5" />
+          <line x1="180" y1="100" x2="194" y2="100" stroke="#ffd100" stroke-width="1.5" />
+
+          <!-- Network topology links -->
+          <path id="net-path-1" d="M 52 128 L 100 62 L 148 128 Z" fill="none" stroke="#2f3847" stroke-width="1.5" />
+          <line x1="100" y1="62" x2="100" y2="108" stroke="#2f3847" stroke-width="1.2" stroke-dasharray="3 3" />
+
+          <!-- Animated TCP packet pulses -->
+          <circle r="3" fill="#ffd100">
+            <animateMotion dur="3.6s" repeatCount="indefinite" path="M 52 128 L 100 62 L 148 128 L 52 128" />
+          </circle>
+          <circle r="2.5" fill="#22d3ee">
+            <animateMotion dur="2.8s" repeatCount="indefinite" path="M 148 128 L 52 128 L 100 62 L 148 128" />
+          </circle>
+
+          <!-- Nodes -->
+          <circle cx="100" cy="62" r="5" fill="#11141a" stroke="#ffd100" stroke-width="2" />
+          <circle cx="52" cy="128" r="4.5" fill="#11141a" stroke="#22d3ee" stroke-width="2" />
+          <circle cx="148" cy="128" r="4.5" fill="#11141a" stroke="#22d3ee" stroke-width="2" />
+          <polygon points="100,98 108,108 100,118 92,108" fill="rgba(255,209,0,0.18)" stroke="#ffd100" stroke-width="1.2" />
+        </svg>
+
+        <div class="hud-foot">
+          <span>3 NODES</span>
+          <span>SYNC: OK</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- PRTS Audio Terminal -->
+    <section aria-labelledby="audio-heading">
+      <div class="section-head">
+        <h2 id="audio-heading" class="mono">PRTS Audio Deck // Tactical BGM</h2>
+        <div class="section-line"></div>
       </div>
-      <h1>Sew Jun Kit</h1>
-      <p class="intro">
-        UTAR student focused on TCP/IP networking — studying how packets are routed, how transport protocols maintain reliable connections, and how networks operate beneath the surface.
-      </p>
-    </header>
+      <div class="audio-deck">
+        <div class="audio-top">
+          <div class="track-info">
+            <div class="track-title" id="trackTitle">PRTS Terminal Lobby (Ambient Synth)</div>
+            <div class="track-sub mono" id="trackStatus">STANDBY · ARKNIGHTS-INSPIRED WEB AUDIO</div>
+          </div>
+          <div class="audio-controls">
+            <button type="button" class="ctrl-btn primary mono" id="playBtn">Play BGM</button>
+            <button type="button" class="ctrl-btn mono" id="loadBtn" title="Load your own Arknights MP3/OGG/WAV file">Load Track</button>
+            <input type="file" id="fileInput" accept="audio/*" />
+            <label class="vol-wrap mono">
+              VOL
+              <input type="range" id="volSlider" min="0" max="1" step="0.01" value="0.45" aria-label="Volume" />
+            </label>
+          </div>
+        </div>
+        <canvas class="viz-canvas" id="vizCanvas" width="720" height="54" aria-hidden="true"></canvas>
+        <div class="audio-foot mono">
+          <span>Official OST Archive: <a href="https://monster-siren.hypergryph.com/" target="_blank" rel="noopener noreferrer">Monster Siren Records &rarr;</a></span>
+          <span id="modeBadge">MODE: SYNTH</span>
+        </div>
+      </div>
+    </section>
 
     <section aria-labelledby="learning-heading">
       <div class="section-head">
@@ -340,8 +692,228 @@
 
     <footer class="mono">
       <span>SEW JUN KIT // UTAR</span>
-      <span>HTML + INLINE CSS</span>
+      <span>HTML + INLINE CSS + WEB AUDIO</span>
     </footer>
   </main>
+
+  <script>
+    (() => {
+      const playBtn = document.getElementById("playBtn");
+      const loadBtn = document.getElementById("loadBtn");
+      const fileInput = document.getElementById("fileInput");
+      const volSlider = document.getElementById("volSlider");
+      const trackTitle = document.getElementById("trackTitle");
+      const trackStatus = document.getElementById("trackStatus");
+      const modeBadge = document.getElementById("modeBadge");
+      const canvas = document.getElementById("vizCanvas");
+      const ctx2d = canvas.getContext("2d");
+
+      let audioCtx = null;
+      let masterGain = null;
+      let analyser = null;
+      let isPlaying = false;
+      let mode = "synth"; // "synth" or "file"
+      let stepTimer = null;
+      let stepIndex = 0;
+
+      let audioEl = null;
+      let fileSource = null;
+      let objectUrl = null;
+
+      // D minor / Dorian progression inspired by dark tactical lobby menus
+      const bassNotes = [73.42, 73.42, 58.27, 65.41]; // D2, D2, Bb1, C2
+      const arpPattern = [293.66, 349.23, 440.0, 523.25, 440.0, 349.23, 329.63, 440.0];
+      const padChords = [
+        [146.83, 220.0, 261.63, 349.23], // Dm7
+        [146.83, 220.0, 293.66, 349.23],
+        [116.54, 174.61, 220.0, 293.66], // Bbmaj7
+        [130.81, 196.0, 246.94, 329.63]  // Cmaj7/add9
+      ];
+
+      function initAudio() {
+        if (audioCtx) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(volSlider.value);
+
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        analyser.smoothingTimeConstant = 0.8;
+
+        masterGain.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      }
+
+      function playTone(freq, type, duration, gainLevel, filterFreq) {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(filterFreq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(gainLevel, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function runSynthStep() {
+        const bar = Math.floor(stepIndex / 8) % 4;
+        const beat = stepIndex % 8;
+
+        if (beat === 0) {
+          playTone(bassNotes[bar], "triangle", 2.2, 0.32, 260);
+          padChords[bar].forEach((n) => playTone(n, "sine", 2.4, 0.065, 900));
+        }
+
+        const arpFreq = arpPattern[beat];
+        playTone(arpFreq, "triangle", 0.38, 0.08, 1200);
+
+        if (beat % 2 === 1) {
+          playTone(1800, "sine", 0.04, 0.015, 2200);
+        }
+
+        stepIndex++;
+      }
+
+      function startSynth() {
+        initAudio();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        if (stepTimer) clearInterval(stepTimer);
+        runSynthStep();
+        stepTimer = setInterval(runSynthStep, 320);
+      }
+
+      function stopSynth() {
+        if (stepTimer) {
+          clearInterval(stepTimer);
+          stepTimer = null;
+        }
+      }
+
+      function updateUI(playing) {
+        isPlaying = playing;
+        playBtn.textContent = playing ? "Pause BGM" : "Play BGM";
+        playBtn.classList.toggle("playing", playing);
+        if (mode === "synth") {
+          trackStatus.textContent = playing
+            ? "PLAYING · ARKNIGHTS-INSPIRED WEB AUDIO"
+            : "STANDBY · ARKNIGHTS-INSPIRED WEB AUDIO";
+        } else {
+          trackStatus.textContent = playing ? "PLAYING · LOCAL AUDIO FILE" : "PAUSED · LOCAL AUDIO FILE";
+        }
+      }
+
+      playBtn.addEventListener("click", () => {
+        initAudio();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        if (mode === "synth") {
+          if (isPlaying) {
+            stopSynth();
+            updateUI(false);
+          } else {
+            startSynth();
+            updateUI(true);
+          }
+        } else if (audioEl) {
+          if (isPlaying) {
+            audioEl.pause();
+            updateUI(false);
+          } else {
+            audioEl.play();
+            updateUI(true);
+          }
+        }
+      });
+
+      volSlider.addEventListener("input", () => {
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(parseFloat(volSlider.value), audioCtx.currentTime, 0.03);
+        }
+      });
+
+      loadBtn.addEventListener("click", () => fileInput.click());
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        initAudio();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        stopSynth();
+
+        if (!audioEl) {
+          audioEl = new Audio();
+          audioEl.loop = true;
+          fileSource = audioCtx.createMediaElementSource(audioEl);
+          fileSource.connect(masterGain);
+        }
+
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(file);
+        audioEl.src = objectUrl;
+        mode = "file";
+        modeBadge.textContent = "MODE: FILE";
+        trackTitle.textContent = file.name.replace(/\.[^/.]+$/, "");
+        audioEl.play();
+        updateUI(true);
+      });
+
+      // Live tactical spectrum visualizer
+      const buffer = new Uint8Array(32);
+      function drawViz() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx2d.clearRect(0, 0, w, h);
+
+        // Baseline grid line
+        ctx2d.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx2d.beginPath();
+        ctx2d.moveTo(0, h - 1);
+        ctx2d.lineTo(w, h - 1);
+        ctx2d.stroke();
+
+        if (analyser && isPlaying) {
+          analyser.getByteFrequencyData(buffer);
+        } else {
+          buffer.fill(0);
+        }
+
+        const bars = 28;
+        const gap = 4;
+        const barW = (w - gap * (bars + 1)) / bars;
+
+        for (let i = 0; i < bars; i++) {
+          const val = buffer[i] || 0;
+          const idle = isPlaying ? 4 : 3;
+          const barH = Math.max(idle, (val / 255) * (h - 10));
+          const x = gap + i * (barW + gap);
+          const y = h - barH;
+
+          ctx2d.fillStyle = i % 4 === 0 ? "#ffd100" : "#22d3ee";
+          ctx2d.globalAlpha = isPlaying ? 0.85 : 0.22;
+          ctx2d.fillRect(x, y, barW, barH);
+        }
+        ctx2d.globalAlpha = 1;
+        requestAnimationFrame(drawViz);
+      }
+
+      drawViz();
+    })();
+  </script>
 </body>
 </html>
